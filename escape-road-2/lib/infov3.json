@@ -1,0 +1,42 @@
+{
+  "allow_embed": "yes",
+  "allow_host": "yes",
+  "enable_ads": "no",
+  "debug_mode": "no",
+  "pub_id": "escape-road-2",
+  "unlock_timer": "15",
+  "timeShowInter": 120,
+  "timeShowReward": 120,
+  "sdkType": "wgplayer",
+  "hostindex": 2,
+  "promotion": {
+    "enable": "no",
+    "size": 200,
+    "call_to_action": 0,
+    "call_to_action2": null,
+    "promotion_list": [
+      {
+        "image": "https://api.1games.io/data/image/promotion/1200-x-1200.png",
+        "url": "https://1games.io/escape-road"
+      },
+      {
+        "image": "https://api.1games.io/data/image/promotion/escape-road-city5.png",
+        "url": "https://1games.io/escape-road-city"
+      },
+      {
+        "image": "https://api.1games.io/data/image/promotion/escape-road-city-2_512x512_logo3.png",
+        "url": "https://1games.io/escape-road-city-2"
+      }
+    ]
+  },
+  "game": {
+    "name": "Escape Road 2",
+    "description": "Continue to blaze through intense challenges in Escape Road 2! Every twist and turn will test the limits of your skills. Can you make it out?",
+    "image": "https://api.1games.io/data/image/game/escape-road-2/escape-road-432x270.png",
+    "redirect_url": "https://1games.io/escape-road",
+    "promotion": "",
+    "logo_url": "https://api.1games.io/data/image/options/logo1.png",
+    "moregames_url": "https://1games.io"
+  },
+  "adsDebug": "no"
+}

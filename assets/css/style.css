@@ -1,0 +1,428 @@
+﻿/* ==========================================================================
+   Escape Road 2 — portal UI
+   Game portal template — see TEMPLATE-README.md before reusing.
+   ========================================================================== */
+
+/* ---------- THEME COLORS — change these per project ---------- */
+:root {
+  --yellow: #29e0c8;
+  --yellow-soft: #6ff0de;
+  --orange: #ff7a1a;
+  --orange-dark: #f2610a;
+  --purple: #14232b;
+  --purple-dark: #0d171c;
+  --blue-heading: #17b8c4;
+  --blue-border: #cfe7f7;
+  --bg-top: #123640;
+  --bg-bottom: #071216;
+  --card-bg: #ffffff;
+  --text-body: #3a3a3a;
+  --text-muted: #6b6b6b;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 6px 18px rgba(20, 60, 90, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-body);
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app-frame {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 18px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Page title ---------- */
+
+.page-title {
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, var(--yellow-soft), var(--yellow));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+
+.game-embed {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+}
+
+.game-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 528px;
+  margin: 0 auto;
+  border: none;
+  border-radius: var(--radius-md);
+  background: #000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Toolbar ---------- */
+
+.game-toolbar {
+  background: var(--purple);
+  border-radius: var(--radius-md);
+  margin-top: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.toolbar-left img {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-actions button {
+  background: #fff;
+  border: none;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple-dark);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.toolbar-actions button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.toolbar-actions button:hover {
+  transform: scale(1.08);
+}
+
+#likeBtn {
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+}
+
+.toolbar-actions button.liked {
+  background: #ff5c7a;
+  color: #fff;
+}
+
+.toolbar-actions button.liked .heart-icon {
+  fill: currentColor;
+}
+
+#likeCount {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1c1c1c;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Info card ---------- */
+
+.info-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.back-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--blue-heading);
+}
+
+.post-image {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin: 4px 0 16px;
+}
+
+.post-image-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: -10px 0 16px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.info-card h2 {
+  color: var(--blue-heading);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  margin: 26px 0 6px;
+}
+
+.info-card h2:first-child {
+  margin-top: 0;
+}
+
+.info-card hr {
+  border: none;
+  border-top: 2px solid var(--blue-border);
+  margin: 0 0 14px;
+}
+
+.info-card p {
+  line-height: 1.65;
+  color: var(--text-body);
+  margin: 0 0 12px;
+}
+
+.info-card strong {
+  color: var(--blue-heading);
+}
+
+.post-heading {
+  color: var(--blue-heading);
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+.post-list {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.post-list li {
+  margin-bottom: 4px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.info-box {
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.info-box h3 {
+  color: var(--blue-heading);
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.info-box .tip {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.link-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.link-list a {
+  color: var(--blue-heading);
+  font-weight: 700;
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+}
+
+.faq-item h3 {
+  color: var(--blue-heading);
+  font-size: 15px;
+  margin: 18px 0 4px;
+}
+
+.faq-item p {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+}
+
+.post-preview {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--blue-border);
+}
+
+.post-preview:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.post-preview h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.post-preview h3 a {
+  color: var(--blue-heading);
+}
+
+.post-preview h3 a:hover {
+  text-decoration: underline;
+}
+
+.read-more {
+  font-weight: 700;
+  color: var(--blue-heading);
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+.post-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  text-align: center;
+  padding: 22px 16px 30px;
+  font-size: 13px;
+  color: #2b5f68;
+}
+
+.site-footer a {
+  margin: 0 4px;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 380px;
+  }
+
+  .game-embed iframe {
+    min-height: 380px;
+  }
+}
